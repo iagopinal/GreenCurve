@@ -1,9 +1,16 @@
 # GreenCurve
 
-GreenCurve is a macOS app for calculating DNA concentrations and dilutions from
-fluorescence readings from a 96-well plate.
+GreenCurve calculates DNA concentrations and dilutions from 96-well
+PicoGreen assay fluorescence readings. It runs in a browser or as a macOS app.
 
-## Get started
+## Use GreenCurve in your browser
+
+[Open GreenCurve online](https://iagopinal.github.io/GreenCurve/). Choose an
+Excel workbook or select **Try example**. The browser reads the workbook and
+calculates the results on your device. Use **Save CSV** or **Save PDF** to
+download the results.
+
+## Get started with the Mac app
 
 - Download and unzip the repository, then open `GreenCurve.app` in the main
   folder. The included build runs on Apple silicon Macs with macOS 14 or later.
@@ -41,7 +48,7 @@ at final volumes of **20 and 100 µL**. Volumes are rounded to 0.1 µL.
 The app assumes **300 bp double-stranded DNA** for molarity. A dash indicates
 that the stock is below the target concentration.
 
-GreenCurve saves a PDF next to the workbook when you open it and updates it
+The Mac app saves a PDF next to the workbook when you open it and updates it
 after valid edits. The PDF has separate sections for 20 and 100 µL, with the
 scatterplot on the final page. Use **Save CSV** or **Save PDF** to save a copy
 elsewhere.

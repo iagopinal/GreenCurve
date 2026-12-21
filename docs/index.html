@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate DNA concentrations and dilutions from a Tecan Spark PicoGreen workbook in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>GreenCurve</title>
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/pdf-lib.min.js"></script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="./assets/icon.png" alt="" width="46" height="46">
+      <div>
+        <h1>GreenCurve</h1>
+        <p>PicoGreen dilution calculator</p>
+      </div>
+    </div>
+    <a class="source-link" href="https://github.com/iagopinal/GreenCurve">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="workbook" aria-labelledby="workbook-heading">
+      <div class="intake">
+        <h2 id="workbook-heading">Workbook</h2>
+        <p>Open a Tecan Spark <code>.xlsx</code> export with a <strong>Result sheet</strong> tab. Your workbook stays in this browser.</p>
+        <div class="actions">
+          <button id="open" class="primary" type="button">Open workbook</button>
+          <button id="example" type="button">Try example</button>
+          <input type="file" id="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+        </div>
+      </div>
+      <div class="settings" aria-label="Replicate settings">
+        <label for="standards">Standard replicates</label>
+        <input id="standards" type="number" min="1" max="10" value="3" step="1">
+        <label for="replicates">Sample replicates</label>
+        <input id="replicates" type="number" min="1" max="9" value="2" step="1">
+      </div>
+    </section>
+    <p id="status" role="status" aria-live="polite">Choose a workbook or try the synthetic example.</p>
+
+    <div class="analysis">
+      <section class="panel" aria-labelledby="plate-heading">
+        <div class="section-head">
+          <h2 id="plate-heading">Plate layout</h2>
+          <div class="legend">
+            <span class="standard">Standards</span>
+            <span class="sample">Samples</span>
+          </div>
+        </div>
+        <div id="plate-scroll" class="plate-scroll" tabindex="0" aria-label="96-well plate">
+          <div id="plate" class="plate"></div>
+        </div>
+        <div class="editor">
+          <p id="plate-hint">Select a blue well to edit its concentration or a teal well to name its sample.</p>
+          <div id="edit-group" class="edit-group" hidden>
+            <label for="group-value" id="value-label"></label>
+            <input id="group-value" maxlength="120">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel chart" aria-labelledby="chart-heading">
+        <div class="section-head">
+          <h2 id="chart-heading">Calibration scatterplot</h2>
+        </div>
+        <p id="fit"></p>
+        <div class="legend" id="chart-legend" hidden>
+          <span class="standard">Standards</span>
+          <span class="sample">Samples</span>
+          <span class="outside">Outside standard range</span>
+        </div>
+        <div class="chart-area">
+          <p id="chart-placeholder">Open a workbook to see the standard curve and sample readings.</p>
+          <canvas id="plot" aria-label="Scatterplot of fluorescence and DNA concentration" hidden></canvas>
+          <span id="point-label" role="tooltip" hidden></span>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel results" aria-labelledby="results-heading">
+      <div class="section-head results-head">
+        <div>
+          <h2 id="results-heading">Results</h2>
+          <p>Volumes are in µL. Molarity assumes 300 bp double-stranded DNA.</p>
+        </div>
+        <div class="actions">
+          <button id="csv" type="button" disabled>Save CSV</button>
+          <button id="pdf" type="button" disabled>Save PDF</button>
+        </div>
+      </div>
+      <div id="table-scroll" class="table-scroll" tabindex="0" aria-label="Dilution results" hidden>
+        <table>
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <p id="results-placeholder" class="table-placeholder">Results appear after the standards and sample readings are loaded.</p>
+    </section>
+  </main>
+</body>
+</html>
